@@ -18,6 +18,7 @@ A small HTTP service, Python standard library only.
 - `deploy/` is a kustomization for the namespace `factory-canary`. The app is mounted from a
   ConfigMap into the stock Python image, so there is no image to build: **a merge to `main` is
   the whole deploy**, and reverting it is the whole rollback.
+- There is no Service: nothing calls the canary but the probes, and the cluster refuses one.
 - The namespace, its network policy and its limits belong to the cluster's own repo, not to
   this one.
 
